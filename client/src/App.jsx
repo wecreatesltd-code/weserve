@@ -9,6 +9,7 @@ import CustomerHome from './pages/customer/CustomerHome';
 import Profile from './pages/shared/Profile';
 import CustomerTrack from './pages/customer/CustomerTrack';
 import CustomerHistory from './pages/customer/CustomerHistory';
+import SupportPage from './pages/customer/Support';
 
 import ShopCredit from './pages/shared/ShopCredit';
 import logoUrl from './assets/weservices_logo.png';
@@ -104,6 +105,7 @@ function App() {
       { id: 'new_booking', label: 'New Booking', icon: '✨' },
       { id: 'track', label: 'Track Order', icon: '📍' },
       { id: 'history', label: 'My History', icon: '⏳' },
+      { id: 'support', label: 'Support', icon: '💬' },
       { id: 'profile', label: 'My Profile', icon: '👤' }
     ],
     admin: [
@@ -147,6 +149,8 @@ function App() {
       { id: 'profile', label: 'My Profile', icon: '👤' }
     ]
   };
+
+  const [preFill, setPreFill] = useState('');
 
   const handleSuccess = () => {
     setSubmitted(true);
@@ -210,12 +214,15 @@ function App() {
               handleSuccess={handleSuccess}
               user={user}
               focusForms={true}
+              preFill={preFill}
             />
           );
         case 'track':
           return <CustomerTrack user={user} />;
         case 'history':
           return <CustomerHistory user={user} />;
+        case 'support':
+          return <SupportPage />;
         case 'profile':
           return <Profile user={user} activeRole={activeRole} />;
 
@@ -228,8 +235,9 @@ function App() {
               submitted={submitted}
               handleSuccess={handleSuccess}
               user={user}
-              onCategoryClick={(service) => {
+              onCategoryClick={(service, label) => {
                 setActiveService(service);
+                setPreFill(label || '');
                 setView('new_booking');
               }}
             />
@@ -464,6 +472,119 @@ function App() {
 
       <main className="content-wrapper">
         {renderContent()}
+
+        {activeRole === 'customer' && (
+          <footer style={{
+            background: '#0f172a',
+            color: 'white',
+            padding: '80px 40px',
+            borderTop: '1px solid rgba(255,255,255,0.1)',
+            width: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            marginTop: '80px'
+          }}>
+            <div style={{ maxWidth: '1000px', width: '100%', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '40px' }}>
+              {/* BRAND */}
+              <div>
+                <img src={logoUrl} alt="Logo" style={{ height: '60px', marginBottom: '20px' }} />
+                <p style={{ color: 'rgba(255,255,255,0.5)', lineHeight: '1.6', fontSize: '0.85rem' }}>
+                  Premium concierge and logistics partner. Delivering Excellence since 2024.
+                </p>
+              </div>
+
+              {/* SERVICES */}
+              <div>
+                <h4 style={{ fontWeight: '700', marginBottom: '20px', color: '#10b981', fontSize: '0.9rem', textTransform: 'uppercase' }}>Services</h4>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.85rem', color: 'rgba(255,255,255,0.5)' }}>
+                  <li style={{ cursor: 'pointer' }} onClick={() => { setView('new_booking'); setActiveService('purchase'); }}>Procurement</li>
+                  <li style={{ cursor: 'pointer' }} onClick={() => { setView('new_booking'); setActiveService('logistics'); }}>Logistics</li>
+                  <li style={{ cursor: 'pointer' }} onClick={() => setView('track')}>Live Tracking</li>
+                  <li style={{ cursor: 'pointer' }} onClick={() => setView('support')}>Support</li>
+                </ul>
+              </div>
+
+              {/* CONTACT & HELP */}
+              <div>
+                <h4 style={{ fontWeight: '700', marginBottom: '20px', color: '#3b82f6', fontSize: '0.9rem', textTransform: 'uppercase' }}>Help</h4>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.85rem', color: 'rgba(255,255,255,0.5)' }}>
+                  <li>Privacy Policy</li>
+                  <li>Terms of Service</li>
+                  <li>WhatsApp Support</li>
+                </ul>
+              </div>
+
+              {/* LOCATION */}
+              <div>
+                <h4 style={{ fontWeight: '700', marginBottom: '20px', color: '#8b5cf6', fontSize: '0.9rem', textTransform: 'uppercase' }}>Contact</h4>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem' }}>
+
+                  <div>📞 +91 9626900150</div>
+                  <div>📍 We Services Hub, Uchippuli</div>
+                  <div>📧 weservices.support@gmail.com</div>
+                </div>
+              </div>
+            </div>
+
+            <div style={{ maxWidth: '1000px', width: '100%', marginTop: '40px', padding: '20px 0 0 0', borderTop: '1px solid rgba(255,255,255,0.05)', textAlign: 'center', color: 'rgba(255,255,255,0.3)', fontSize: '0.75rem' }}>
+              © 2026 WeCreates Ltd.
+            </div>
+          </footer>
+        )}
+        {activeRole === 'customer' && (
+          <a
+            href="https://wa.me/919626900150"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="whatsapp-fab"
+            style={{
+              position: 'fixed',
+              bottom: '30px',
+              right: '30px',
+              width: '65px',
+              height: '65px',
+              background: '#25D366',
+              color: 'white',
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '2.5rem',
+              boxShadow: '0 10px 30px rgba(37, 211, 102, 0.4)',
+              cursor: 'pointer',
+              zIndex: 9999,
+              transition: 'all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+              border: '4px solid white',
+              textDecoration: 'none'
+            }}
+          >
+            <img src="https://img.icons8.com/color/48/whatsapp--v1.png" alt="whatsapp--v1" />
+            <span style={{
+              position: 'absolute',
+              top: '-5px',
+              right: '-5px',
+              background: '#ef4444',
+              width: '20px',
+              height: '20px',
+              borderRadius: '50%',
+              border: '2px solid white',
+              animation: 'pulsate 2s infinite'
+            }}></span>
+          </a>
+        )}
+
+        <style>{`
+          @keyframes pulsate {
+            0% { transform: scale(0.9); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.7; }
+          }
+          .whatsapp-fab:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+          }
+        `}</style>
       </main>
     </div>
   );

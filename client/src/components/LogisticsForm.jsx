@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import API_BASE from '../services/api';
 
-export default function LogisticsForm({ onSubmitSuccess, user }) {
+export default function LogisticsForm({ onSubmitSuccess, user, initialItems = '' }) {
   const [formData, setFormData] = useState({
-    itemDescription: '',
+    itemDescription: initialItems,
     pickupAddress: '',
     dropAddress: '',
     receiverName: '',
@@ -11,6 +11,12 @@ export default function LogisticsForm({ onSubmitSuccess, user }) {
     customerName: user?.name || '',
     customerPhone: user?.phone || ''
   });
+
+  useEffect(() => {
+    if (initialItems) {
+      setFormData(prev => ({ ...prev, itemDescription: initialItems }));
+    }
+  }, [initialItems]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

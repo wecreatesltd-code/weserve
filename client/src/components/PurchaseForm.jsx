@@ -1,15 +1,21 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import API_BASE from '../services/api';
 
-export default function PurchaseForm({ onSubmitSuccess }) {
+export default function PurchaseForm({ onSubmitSuccess, initialItems = '' }) {
   const [formData, setFormData] = useState({
-    items: '',
+    items: initialItems,
     preferredStore: '',
     estimatedBudget: '',
     deliveryAddress: '',
     customerName: '',
     customerPhone: ''
   });
+
+  useEffect(() => {
+    if (initialItems) {
+      setFormData(prev => ({ ...prev, items: initialItems }));
+    }
+  }, [initialItems]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -49,6 +55,7 @@ export default function PurchaseForm({ onSubmitSuccess }) {
             className="glass-input"
             placeholder="e.g. Bread, Milk, Apples"
             required
+            value={formData.items}
             onChange={e => setFormData({ ...formData, items: e.target.value })}
             style={{ padding: '15px' }}
           />
@@ -59,6 +66,7 @@ export default function PurchaseForm({ onSubmitSuccess }) {
             type="text"
             className="glass-input"
             placeholder="Store name (optional)"
+            value={formData.preferredStore}
             onChange={e => setFormData({ ...formData, preferredStore: e.target.value })}
             style={{ padding: '15px' }}
           />
@@ -69,6 +77,7 @@ export default function PurchaseForm({ onSubmitSuccess }) {
             className="glass-input"
             rows="3"
             required
+            value={formData.deliveryAddress}
             onChange={e => setFormData({ ...formData, deliveryAddress: e.target.value })}
             style={{ padding: '15px' }}
           ></textarea>
@@ -80,6 +89,7 @@ export default function PurchaseForm({ onSubmitSuccess }) {
               type="text"
               className="glass-input"
               required
+              value={formData.customerName}
               onChange={e => setFormData({ ...formData, customerName: e.target.value })}
               style={{ padding: '15px' }}
             />
@@ -90,6 +100,7 @@ export default function PurchaseForm({ onSubmitSuccess }) {
               type="tel"
               className="glass-input"
               required
+              value={formData.customerPhone}
               onChange={e => setFormData({ ...formData, customerPhone: e.target.value })}
               style={{ padding: '15px' }}
             />
